@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <!-- Background -->
+  <rect width="400" height="400" fill="#F0EBE1"/>
+
+  <!-- EST 2026 -->
+  <text x="200" y="82" text-anchor="middle"
+    font-family="'Jost', 'Helvetica Neue', Arial, sans-serif"
+    font-size="13" font-weight="500" letter-spacing="6"
+    fill="#9A9A3C" text-transform="uppercase">EST 2026</text>
+
+  <!-- SILVER arc (top) — hand-lettered feel via path approximation -->
+  <text x="200" y="140"
+    text-anchor="middle"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="72" font-weight="400" letter-spacing="8"
+    fill="#B5A830"
+    transform="rotate(-6, 120, 140)">S</text>
+  <text x="200" y="132"
+    text-anchor="middle"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="72" font-weight="400" letter-spacing="8"
+    fill="#B5A830"
+    transform="rotate(-3, 155, 132)">i</text>
+  <text x="200" y="128"
+    text-anchor="middle"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="72" font-weight="400" letter-spacing="8"
+    fill="#B5A830"
+    transform="rotate(0, 185, 128)">l</text>
+  <text x="200" y="128"
+    text-anchor="middle"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="72" font-weight="400" letter-spacing="8"
+    fill="#B5A830"
+    transform="rotate(3, 214, 128)">v</text>
+  <text x="200" y="132"
+    text-anchor="middle"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="72" font-weight="400" letter-spacing="8"
+    fill="#B5A830"
+    transform="rotate(6, 248, 132)">e</text>
+  <text x="200" y="140"
+    text-anchor="middle"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="72" font-weight="400" letter-spacing="8"
+    fill="#B5A830"
+    transform="rotate(10, 278, 140)">r</text>
+
+  <!-- Center icon: rounded rectangle with 8-point star -->
+  <rect x="148" y="160" width="104" height="104" rx="18" ry="18"
+    fill="none" stroke="#8B2222" stroke-width="4"/>
+
+  <!-- 8-point star -->
+  <polygon points="
+    200,172
+    205,188
+    220,188
+    209,197
+    213,214
+    200,205
+    187,214
+    191,197
+    180,188
+    195,188"
+    fill="#8B2222"/>
+
+  <!-- Additional 4 points for 8-pointed star -->
+  <polygon points="
+    200,168
+    203.5,182
+    218,178.5
+    208,190
+    222,194
+    207,195
+    212,210
+    200,202
+    188,210
+    193,195
+    178,194
+    192,190
+    182,178.5
+    196.5,182"
+    fill="#8B2222"/>
+
+  <!-- Oval eye in center of star -->
+  <ellipse cx="200" cy="196" rx="9" ry="11" fill="#F0EBE1"/>
+
+  <!-- STAR text (bottom) -->
+  <text x="200" y="296"
+    text-anchor="middle"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="88" font-weight="400" letter-spacing="8"
+    fill="#B5A830"
+    transform="rotate(3, 135, 296)">S</text>
+  <text x="200" y="296"
+    text-anchor="middle"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="88" font-weight="400" letter-spacing="8"
+    fill="#B5A830"
+    transform="rotate(1, 172, 296)">t</text>
+  <text x="200" y="296"
+    text-anchor="middle"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="88" font-weight="400" letter-spacing="8"
+    fill="#B5A830"
+    transform="rotate(-2, 208, 296)">a</text>
+  <text x="200" y="296"
+    text-anchor="middle"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="88" font-weight="400" letter-spacing="8"
+    fill="#B5A830"
+    transform="rotate(-5, 248, 296)">r</text>
+
+  <!-- RING CO -->
+  <text x="200" y="355" text-anchor="middle"
+    font-family="'Jost', 'Helvetica Neue', Arial, sans-serif"
+    font-size="13" font-weight="500" letter-spacing="8"
+    fill="#9A9A3C">RING CO</text>
+</svg>

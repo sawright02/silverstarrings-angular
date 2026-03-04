@@ -1,0 +1,475 @@
+<!-- ================================================
+     SILVER STAR RINGS — Single Page Application
+     ================================================ -->
+
+<!-- NAV -->
+<nav class="nav" [class.nav--scrolled]="navScrolled()">
+  <div class="nav__inner container">
+    <button class="nav__logo" (click)="scrollToTop()" aria-label="Silver Star Rings Home">
+      <svg class="nav__logo-icon" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="3" y="3" width="50" height="50" rx="10" stroke="currentColor" stroke-width="2.5" fill="none"/>
+        <polygon points="28,8 32,20 44,20 35,28 38,41 28,34 18,41 21,28 12,20 24,20" fill="currentColor"/>
+        <circle cx="28" cy="28" r="5" fill="var(--cream)"/>
+      </svg>
+      <span class="nav__logo-text">Silver Star</span>
+    </button>
+
+    <ul class="nav__links">
+      @for (link of navLinks; track link.target) {
+        <li><button class="nav__link" (click)="scrollTo(link.target)">{{ link.label }}</button></li>
+      }
+    </ul>
+
+    <button class="nav__cta btn btn-primary" (click)="scrollTo('custom')">Custom Order</button>
+
+    <button class="nav__hamburger" (click)="toggleMobileMenu()" [attr.aria-expanded]="mobileMenuOpen()" aria-label="Toggle menu">
+      <span [class.open]="mobileMenuOpen()"></span>
+      <span [class.open]="mobileMenuOpen()"></span>
+      <span [class.open]="mobileMenuOpen()"></span>
+    </button>
+  </div>
+
+  <div class="nav__mobile" [class.nav__mobile--open]="mobileMenuOpen()">
+    @for (link of navLinks; track link.target) {
+      <button class="nav__mobile-link" (click)="scrollTo(link.target)">{{ link.label }}</button>
+    }
+    <button class="btn btn-primary nav__mobile-cta" (click)="scrollTo('custom')">Custom Order</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero__bg-pattern"></div>
+  <div class="hero__content container">
+    <div class="hero__eyebrow reveal">
+      <span class="label">Est. 2026 &nbsp;·&nbsp; Sterling Silver &nbsp;·&nbsp; Handcrafted</span>
+    </div>
+    <h1 class="hero__title reveal" style="transition-delay: 0.1s">
+      <span class="hero__title-line">Silver</span>
+      <span class="hero__title-star">
+        <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="4" width="72" height="72" rx="14" stroke="#8B2222" stroke-width="3" fill="none"/>
+          <polygon points="40,10 46,30 66,30 50,44 56,64 40,52 24,64 30,44 14,30 34,30" fill="#8B2222"/>
+          <ellipse cx="40" cy="40" rx="7" ry="9" fill="var(--cream)"/>
+        </svg>
+      </span>
+      <span class="hero__title-line">Star Rings</span>
+    </h1>
+    <p class="hero__subtitle reveal" style="transition-delay: 0.2s">
+      Every ring begins as a spoon.<br/>
+      Every spoon carries a century of meals, memories, and meaning.
+    </p>
+    <div class="hero__actions reveal" style="transition-delay: 0.3s">
+      <button class="btn btn-primary" (click)="scrollTo('collection')">
+        View Collection
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <polyline points="9 18 15 12 9 6"/>
+        </svg>
+      </button>
+      <button class="btn btn-outline" (click)="scrollTo('story')">Our Story</button>
+    </div>
+  </div>
+  <div class="hero__scroll-hint reveal" style="transition-delay: 0.5s">
+    <span class="label">Scroll</span>
+    <div class="hero__scroll-line"></div>
+  </div>
+</section>
+
+<!-- MARQUEE STRIP -->
+<div class="marquee-strip">
+  <div class="marquee-track">
+    @for (item of [1,2,3,4,5,6,7,8]; track item) {
+      <span>Sterling Silver</span>
+      <span class="marquee-dot">✦</span>
+      <span>Spoon Rings</span>
+      <span class="marquee-dot">✦</span>
+      <span>Handcrafted</span>
+      <span class="marquee-dot">✦</span>
+      <span>Est. 2026</span>
+      <span class="marquee-dot">✦</span>
+    }
+  </div>
+</div>
+
+<!-- STORY -->
+<section class="story" id="story">
+  <div class="container">
+    <div class="story__grid">
+      <div class="story__visual reveal-left">
+        <div class="story__image-frame">
+          <div class="story__image-inner">
+            <svg class="story__illustration" viewBox="0 0 320 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="160" cy="200" r="140" fill="var(--cream-dark)" opacity="0.6"/>
+              <ellipse cx="160" cy="100" rx="35" ry="55" fill="none" stroke="var(--stone-light)" stroke-width="3"/>
+              <path d="M125 130 Q120 200 130 260 Q145 310 160 320 Q175 310 190 260 Q200 200 195 130" fill="none" stroke="var(--stone-light)" stroke-width="3"/>
+              <ellipse cx="160" cy="290" rx="50" ry="18" fill="none" stroke="var(--olive)" stroke-width="5"/>
+              <ellipse cx="160" cy="290" rx="50" ry="18" fill="none" stroke="var(--olive-light)" stroke-width="2" stroke-dasharray="4 4"/>
+              <line x1="148" y1="80" x2="148" y2="130" stroke="var(--stone-light)" stroke-width="1.5" opacity="0.5"/>
+              <line x1="160" y1="68" x2="160" y2="130" stroke="var(--stone-light)" stroke-width="1.5" opacity="0.5"/>
+              <line x1="172" y1="80" x2="172" y2="130" stroke="var(--stone-light)" stroke-width="1.5" opacity="0.5"/>
+              <polygon points="160,155 163,165 174,165 165,171 168,182 160,176 152,182 155,171 146,165 157,165" fill="var(--crimson)" opacity="0.4"/>
+              <circle cx="160" cy="290" r="55" fill="none" stroke="var(--olive)" stroke-width="1" opacity="0.2"/>
+            </svg>
+          </div>
+          <div class="story__accent-badge">
+            <span class="label">Since 2026</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="story__text reveal-right">
+        <span class="label">Our Story</span>
+        <div class="divider" style="margin-top: 16px"></div>
+        <h2>A spoon holds<br/><em>more than soup.</em></h2>
+        <p style="margin-top: 28px">Silver Star Rings was born from a simple idea: the most beautiful jewelry already existed — it just needed to be freed from the drawer.</p>
+        <p style="margin-top: 16px">We travel to estate sales, antique fairs, and family basements across the country sourcing genuine sterling silver flatware. Each piece is tested, authenticated, and chosen for its character.</p>
+        <p style="margin-top: 16px">Then, using only hand tools and decades-old forming techniques, we shape each spoon into a ring — preserving every flourish, hallmark, and patina from its original life.</p>
+        <div class="story__stats stagger" style="margin-top: 48px">
+          <div class="story__stat">
+            <span class="story__stat-number">100%</span>
+            <span class="label" style="margin-top: 4px">Sterling Silver</span>
+          </div>
+          <div class="story__stat">
+            <span class="story__stat-number">Hand</span>
+            <span class="label" style="margin-top: 4px">Formed</span>
+          </div>
+          <div class="story__stat">
+            <span class="story__stat-number">1–of–1</span>
+            <span class="label" style="margin-top: 4px">Each Piece</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="container">
+    <div class="process__header reveal">
+      <span class="label">The Craft</span>
+      <div class="divider divider-center"></div>
+      <h2>From drawer<br/>to <em>heirloom.</em></h2>
+      <p class="process__intro">Three steps. Two hands. One unforgettable ring.</p>
+    </div>
+    <div class="process__steps stagger">
+      @for (step of processSteps; track step.number) {
+        <div class="process__step">
+          <div class="process__step-number">{{ step.number }}</div>
+          <div class="process__step-icon">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              @if (step.number === '01') {
+                <circle cx="21" cy="21" r="11" stroke="currentColor" stroke-width="2.5" fill="none"/>
+                <line x1="29" y1="29" x2="40" y2="40" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="18" y1="16" x2="18" y2="26" stroke="currentColor" stroke-width="1.8" opacity="0.5"/>
+                <line x1="21" y1="14" x2="21" y2="26" stroke="currentColor" stroke-width="1.8" opacity="0.5"/>
+                <line x1="24" y1="16" x2="24" y2="26" stroke="currentColor" stroke-width="1.8" opacity="0.5"/>
+              }
+              @if (step.number === '02') {
+                <path d="M8 38 L22 24 L26 28 L12 42 Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+                <rect x="22" y="8" width="18" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2.5"/>
+                <line x1="22" y1="18" x2="22" y2="24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                <ellipse cx="34" cy="36" rx="9" ry="6" fill="none" stroke="currentColor" stroke-width="2"/>
+              }
+              @if (step.number === '03') {
+                <polygon points="24,6 27,16 38,16 29,23 32,34 24,28 16,34 19,23 10,16 21,16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+                <ellipse cx="24" cy="24" rx="4" ry="5" fill="currentColor" opacity="0.25"/>
+                <circle cx="8" cy="10" r="1.5" fill="currentColor"/>
+                <circle cx="40" cy="8" r="1.5" fill="currentColor"/>
+                <circle cx="42" cy="40" r="1.5" fill="currentColor"/>
+              }
+            </svg>
+          </div>
+          <h3 class="process__step-title">{{ step.title }}</h3>
+          <p class="process__step-desc">{{ step.description }}</p>
+          @if (step.number !== '03') {
+            <div class="process__connector">
+              <svg viewBox="0 0 24 24" fill="none" stroke="var(--olive)" stroke-width="1.5" width="20">
+                <polyline points="9 18 15 12 9 6"/>
+              </svg>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- COLLECTION -->
+<section class="collection" id="collection">
+  <div class="container">
+    <div class="collection__header reveal">
+      <span class="label">The Collection</span>
+      <div class="divider divider-center"></div>
+      <h2>Each ring,<br/><em>a first edition.</em></h2>
+      <p class="collection__intro">No two pieces of vintage silver are identical. When they're gone, they're gone.</p>
+    </div>
+    <div class="collection__filters reveal" style="transition-delay: 0.1s">
+      <button class="filter-btn" [class.active]="activeFilter() === 'all'" (click)="setFilter('all')">All</button>
+      <button class="filter-btn" [class.active]="activeFilter() === 'new'" (click)="setFilter('new')">New Arrivals</button>
+      <button class="filter-btn" [class.active]="activeFilter() === 'popular'" (click)="setFilter('popular')">Popular</button>
+    </div>
+    <div class="collection__grid stagger">
+      @for (ring of filteredRings(); track ring.id) {
+        <article class="ring-card">
+          @if (ring.badge) {
+            <div class="ring-card__badge ring-card__badge--{{ ring.badgeType }}">{{ ring.badge }}</div>
+          }
+          <div class="ring-card__visual">
+            <svg class="ring-card__svg" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="100" cy="100" r="85" fill="var(--cream-dark)" opacity="0.5"/>
+              <ellipse cx="100" cy="120" rx="52" ry="20" fill="none" stroke="var(--stone-light)" stroke-width="3"/>
+              <ellipse cx="100" cy="120" rx="38" ry="14" fill="none" stroke="var(--stone-light)" stroke-width="2" opacity="0.5"/>
+              <path d="M78 82 Q72 60 80 48 Q90 38 100 36 Q110 38 120 48 Q128 60 122 82"
+                    fill="none" stroke="var(--olive)" stroke-width="3" stroke-linecap="round"/>
+              <path d="M88 65 Q88 58 100 55 Q112 58 112 65" fill="none" stroke="var(--olive)" stroke-width="1.5" opacity="0.6"/>
+              <line x1="78" y1="82" x2="78" y2="112" stroke="var(--stone)" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="122" y1="82" x2="122" y2="112" stroke="var(--stone)" stroke-width="2.5" stroke-linecap="round"/>
+              <polygon points="100,44 102,50 109,50 104,54 106,61 100,57 94,61 96,54 91,50 98,50" fill="var(--crimson)" opacity="0.5"/>
+              <path d="M60 120 Q70 114 80 120" stroke="white" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+            </svg>
+          </div>
+          <div class="ring-card__info">
+            <span class="ring-card__origin label">{{ ring.origin }}</span>
+            <h4 class="ring-card__name">{{ ring.name }}</h4>
+            <p class="ring-card__desc">{{ ring.description }}</p>
+            <div class="ring-card__meta">
+              <span class="ring-card__material">{{ ring.material }}</span>
+              <span class="ring-card__size">Sizes {{ ring.size }}</span>
+            </div>
+            <button class="ring-card__btn btn btn-outline" (click)="scrollTo('custom')">Inquire</button>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="container">
+    <div class="testimonials__inner">
+      <div class="testimonials__header reveal">
+        <span class="label">What people say</span>
+        <div class="divider divider-center"></div>
+      </div>
+      <div class="testimonials__carousel">
+        <button class="testimonials__arrow testimonials__arrow--prev" (click)="prevTestimonial()" aria-label="Previous">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+        </button>
+        <div class="testimonials__slide">
+          @for (t of testimonials; track t.author; let i = $index) {
+            <div class="testimonials__item" [class.active]="activeTestimonial() === i">
+              <div class="testimonials__stars">
+                @for (s of starArray(t.stars); track $index) {
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="var(--olive)">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                  </svg>
+                }
+              </div>
+              <blockquote class="testimonials__quote">"{{ t.quote }}"</blockquote>
+              <cite class="testimonials__author">
+                <strong>{{ t.author }}</strong>
+                <span>{{ t.location }}</span>
+              </cite>
+            </div>
+          }
+        </div>
+        <button class="testimonials__arrow testimonials__arrow--next" (click)="nextTestimonial()" aria-label="Next">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+        </button>
+      </div>
+      <div class="testimonials__dots">
+        @for (t of testimonials; track t.author; let i = $index) {
+          <button class="testimonials__dot" [class.active]="activeTestimonial() === i"
+            (click)="setTestimonial(i)" [attr.aria-label]="'Testimonial ' + (i + 1)">
+          </button>
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CUSTOM ORDER + CONTACT -->
+<section class="custom-cta" id="custom">
+  <div class="custom-cta__bg"></div>
+  <div class="container">
+    <div class="custom-cta__content">
+      <div class="custom-cta__text reveal">
+        <span class="label" style="color: var(--olive-light)">Custom Orders</span>
+        <div class="divider" style="background: var(--olive-light); margin-top: 16px"></div>
+        <h2 style="color: var(--cream)">Have a spoon<br/>with a <em>story?</em></h2>
+        <p style="color: rgba(240,235,225,0.75); margin-top: 20px">
+          Send us your family silverware and we'll transform it into a ring you wear every day. The silver stays in your family — in a new form.
+        </p>
+        <ul class="custom-cta__features">
+          <li>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--olive-light)" stroke-width="2.2">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+            Your silverware, returned as a ring
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--olive-light)" stroke-width="2.2">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+            Sized to your exact measurement
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--olive-light)" stroke-width="2.2">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+            Certificate of silver authenticity
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--olive-light)" stroke-width="2.2">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+            Ships in handmade linen pouch
+          </li>
+        </ul>
+      </div>
+
+      <div class="custom-cta__form-wrap reveal" style="transition-delay: 0.15s" id="contact">
+        @if (!formSubmitted()) {
+          <form class="contact-form" (ngSubmit)="submitForm()">
+            <h4 class="contact-form__title">Start Your Order</h4>
+            <div class="form-group">
+              <label for="name" class="form-label">Your Name</label>
+              <input id="name" type="text" class="form-input" placeholder="Full name"
+                [(ngModel)]="contactForm.name" name="name" required autocomplete="name"/>
+            </div>
+            <div class="form-group">
+              <label for="email" class="form-label">Email Address</label>
+              <input id="email" type="email" class="form-input" placeholder="you@example.com"
+                [(ngModel)]="contactForm.email" name="email" required autocomplete="email"/>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="ringSize" class="form-label">Ring Size (optional)</label>
+                <input id="ringSize" type="text" class="form-input" placeholder="e.g. 7"
+                  [(ngModel)]="contactForm.ringSize" name="ringSize" autocomplete="off"/>
+              </div>
+              <div class="form-group">
+                <label for="occasion" class="form-label">Occasion</label>
+                <select id="occasion" class="form-input form-select" [(ngModel)]="contactForm.occasion" name="occasion">
+                  <option value="">Select...</option>
+                  <option value="gift">Gift</option>
+                  <option value="wedding">Wedding</option>
+                  <option value="memorial">Memorial</option>
+                  <option value="personal">Personal</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="message" class="form-label">Tell us about your spoon</label>
+              <textarea id="message" class="form-input form-textarea"
+                placeholder="Where is it from? Any history you'd like us to know?"
+                [(ngModel)]="contactForm.message" name="message" required rows="4">
+              </textarea>
+            </div>
+            <button type="submit" class="btn btn-primary contact-form__submit"
+              [disabled]="formSubmitting() || !contactForm.name || !contactForm.email || !contactForm.message">
+              @if (formSubmitting()) {
+                <span class="contact-form__spinner"></span>
+                Sending...
+              } @else {
+                Send Inquiry
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+                </svg>
+              }
+            </button>
+          </form>
+        } @else {
+          <div class="contact-form contact-form--success">
+            <div class="contact-form__success-icon">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--olive)" stroke-width="1.8">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                <polyline points="22 4 12 14.01 9 11.01"/>
+              </svg>
+            </div>
+            <h4 class="contact-form__title" style="color: var(--charcoal)">We'll be in touch soon.</h4>
+            <p style="color: var(--stone)">Thank you for reaching out. We typically respond within 1–2 business days.</p>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <button class="footer__logo" (click)="scrollToTop()">
+          <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" width="38" height="38">
+            <rect x="3" y="3" width="50" height="50" rx="10" stroke="var(--olive)" stroke-width="2.5" fill="none"/>
+            <polygon points="28,8 32,20 44,20 35,28 38,41 28,34 18,41 21,28 12,20 24,20" fill="var(--olive)"/>
+            <circle cx="28" cy="28" r="5" fill="var(--cream)"/>
+          </svg>
+          <span>Silver Star<br/><small>Ring Co.</small></span>
+        </button>
+        <p class="footer__tagline">Wearable heirlooms,<br/>handcrafted from history.</p>
+      </div>
+      <div class="footer__nav">
+        <h5 class="footer__nav-title">Navigate</h5>
+        <ul>
+          @for (link of navLinks; track link.target) {
+            <li><button (click)="scrollTo(link.target)">{{ link.label }}</button></li>
+          }
+        </ul>
+      </div>
+      <div class="footer__info">
+        <h5 class="footer__nav-title">Information</h5>
+        <ul>
+          <li><a href="#">Care Guide</a></li>
+          <li><a href="#">Sizing Chart</a></li>
+          <li><a href="#">Shipping &amp; Returns</a></li>
+          <li><a href="#">Sterling Silver FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer__contact">
+        <h5 class="footer__nav-title">Connect</h5>
+        <p>hello&#64;silverstarrings.com</p>
+        <div class="footer__social">
+          <a href="#" class="footer__social-link" aria-label="Instagram">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+              <circle cx="12" cy="12" r="4"/>
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+            </svg>
+          </a>
+          <a href="#" class="footer__social-link" aria-label="Pinterest">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M8 12c0-2.2 1.8-4 4-4s4 1.8 4 4c0 3-2 5-4 5s-3-1-3-2.5"/>
+              <line x1="11" y1="15" x2="10" y2="21"/>
+            </svg>
+          </a>
+          <a href="#" class="footer__social-link" aria-label="Shop">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <path d="M16 10a4 4 0 0 1-8 0"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>&#169; {{ currentYear }} Silver Star Ring Co. All rights reserved.</p>
+      <p>
+        <a href="#">Privacy</a>
+        <span>&nbsp;&#183;&nbsp;</span>
+        <a href="#">Terms</a>
+      </p>
+    </div>
+  </div>
+</footer>
